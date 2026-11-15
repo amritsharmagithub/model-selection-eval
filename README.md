@@ -33,7 +33,7 @@ Before the main run, I tested one task on each model. Costs were higher than the
 One task failed in every setup. The cause was the test, not the models: that task used an outside AI service to grade the answer, and I didn't have access to it. I re-ran the task with a simpler grader. The lesson is to make sure the test works before trusting its results.
 
 **7. Working with an AI coding assistant**
-I used **Claude Code** to edit code and run the test. I gave it clear limits (budget, task count, never show my API key), reviewed each code change before approving it, and required it to show me a cost estimate and wait for my OK before spending money.
+I used **Claude Code** to edit code and run the test. I gave it clear limits (budget and task count), reviewed each code change before approving it, and required it to show me a cost estimate and wait for my OK before spending money.
 
 ---
 
