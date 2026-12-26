@@ -14,25 +14,25 @@ I want to understand how AI agents work, how to test them fairly, and how to cho
 
 ## What I learned
 
-**1. How an AI agent works**
+**1. How an AI agent works:**
 An agent is an AI model that is given instructions, talks with a user, and uses tools to get a job done. In this project, the agent acted as an airline support agent. It could look up bookings, change flights, and issue refunds. A second AI played the customer.
 
-**2. How to test an agent**
+**2. How to test an agent:**
 I used **tau2-bench**, an open-source test from Sierra. Each task has a goal, like "change this customer's flight." At the end, the test checks whether the airline's records were updated correctly. That gives a clear pass or fail.
 
-**3. Bigger is not always better**
+**3. Bigger is not always better:**
 The largest model (Opus) did not beat the mid-size model (Sonnet) on these tasks. Both solved everything, but Sonnet cost about 40% less. The right model depends on the task, the budget, and how fast the answer needs to be.
 
-**4. "Thinking" helps some models more than others**
+**4. "Thinking" helps some models more than others:**
 Claude models can be set to think before they answer. Turning thinking on helped the smallest model (Haiku went from 40% to 60%). For Sonnet and Opus, it added cost and time but no extra correct answers, because they were already solving every task.
 
-**5. Check costs on a small test first**
+**5. Check costs on a small test first:**
 Before the main run, I tested one task on each model. Costs were higher than the workshop guide expected. I turned on **prompt caching**, which lets the model reuse the long instructions it receives on every turn instead of paying for them each time. This cut costs by about 75%.
 
-**6. Check the test itself, not just the models**
+**6. Check the test itself, not just the models:**
 One task failed in every setup. The cause was the test, not the models: that task used an outside AI service to grade the answer, and I didn't have access to it. I re-ran the task with a simpler grader. The lesson is to make sure the test works before trusting its results.
 
-**7. Working with an AI coding assistant**
+**7. Working with an AI coding assistant:**
 I used **Claude Code** to edit code and run the test. I gave it clear limits (budget and task count), reviewed each code change before approving it, and required it to show me a cost estimate and wait for my OK before spending money.
 
 ---
@@ -40,7 +40,7 @@ I used **Claude Code** to edit code and run the test. I gave it clear limits (bu
 ## What I did
 
 1. Installed the test (tau2-bench) in its own Python environment and ran a one-task test to confirm everything worked.
-2. Stored my API key safely in a local settings file that is never shared or uploaded.
+2. Stored my API key safely in a local settings.
 3. Used Claude Code with the workshop's instructions to add "thinking" and "effort" settings to the test.
 4. Scaled the experiment to fit my budget. The full workshop plan would have cost about $40–60, so I designed a smaller pilot: **6 model setups × 5 tasks**.
 5. Ran the pilot, fixed the one broken task, and created charts and a report.
